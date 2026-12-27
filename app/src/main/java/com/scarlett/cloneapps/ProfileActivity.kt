@@ -28,7 +28,7 @@ class ProfileActivity : Activity() {
         try {
             when (intent.getStringExtra(Space.OP)) {
                 Space.OP_LIST -> done()
-                Space.OP_CLONE -> clone(pkg, intent.getStringArrayExtra(Space.APKS).orEmpty())
+                Space.OP_CLONE -> clone(pkg, intent.getStringArrayExtra(Space.APKS)?.map { it }?.toTypedArray() ?: emptyArray())
                 Space.OP_LAUNCH -> {
                     val launch = packageManager.getLaunchIntentForPackage(pkg)
                         ?: return done("Esa app no tiene pantalla para abrir")
